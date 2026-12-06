@@ -5038,6 +5038,28 @@
         }
       }
     },
+    "%lld of %lld photos" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真 %lld 枚（上限 %lld 枚）"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拍 %lld 张照片，上限 %lld 张"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拍 %lld 張照片，上限 %lld 張"
+          }
+        }
+      }
+    },
     "%lld of %lld, skipped" : {
       "comment" : "Question card header: the current question of the total, which is skipped",
       "localizations" : {
@@ -8343,6 +8365,28 @@
         }
       }
     },
+    "Add (%lld)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加（%lld）"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加（%lld）"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加入（%lld）"
+          }
+        }
+      }
+    },
     "Add Accounts for Another Harness" : {
       "localizations" : {
         "ja" : {
@@ -10922,6 +10966,28 @@
         }
       }
     },
+    "Allow camera access in Settings to take photos for your Agent." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エージェントに送る写真を撮影するには、設定でカメラへのアクセスを許可してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要为 Agent 拍摄照片，请在设置中允许访问相机。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "若要為 Agent 拍攝照片，請在設定中允許取用相機。"
+          }
+        }
+      }
+    },
     "Allow stream-local forwarding in the Host's SSH server, then check again." : {
       "localizations" : {
         "ja" : {
@@ -13109,6 +13175,28 @@
         }
       }
     },
+    "Auto" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動"
+          }
+        }
+      }
+    },
     "Automatic" : {
       "localizations" : {
         "ja" : {
@@ -14688,6 +14776,72 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "需要相機存取權限"
+          }
+        }
+      }
+    },
+    "Camera Lens" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラレンズ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机镜头"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機鏡頭"
+          }
+        }
+      }
+    },
+    "Camera Unavailable" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラを使用できません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机不可用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機無法使用"
+          }
+        }
+      }
+    },
+    "Camera paused" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラは一時停止中です"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相机已暂停"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相機已暫停"
           }
         }
       }
@@ -22569,6 +22723,28 @@
         }
       }
     },
+    "Couldn't take photo" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を撮影できませんでした"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍摄照片失败"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法拍攝照片"
+          }
+        }
+      }
+    },
     "Couldn’t Change Accounts" : {
       "localizations" : {
         "ja" : {
@@ -23943,6 +24119,28 @@
         }
       }
     },
+    "Delete photo %lld" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真 %lld を削除"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除第 %lld 张照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除第 %lld 張照片"
+          }
+        }
+      }
+    },
     "Delete “%@”" : {
       "localizations" : {
         "ja" : {
@@ -24758,6 +24956,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目錄：主機的家目錄"
+          }
+        }
+      }
+    },
+    "Discard Photos" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を破棄"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "丢弃照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捨棄照片"
+          }
+        }
+      }
+    },
+    "Discard photos?" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を破棄しますか？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要丢弃照片吗？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要捨棄照片嗎？"
           }
         }
       }
@@ -29010,6 +29252,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "固定 IPv4"
+          }
+        }
+      }
+    },
+    "Flash" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フラッシュ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "闪光灯"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閃光燈"
           }
         }
       }
@@ -40486,6 +40750,28 @@
       }
     },
     "Keep" : {},
+    "Keep Photos" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を残す"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留照片"
+          }
+        }
+      }
+    },
     "Keep the phrases you send an Agent over and over, one tap away." : {
       "localizations" : {
         "ja" : {
@@ -45755,6 +46041,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尚無節點"
+          }
+        }
+      }
+    },
+    "No Photos" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真がありません"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有照片"
           }
         }
       }
@@ -53992,6 +54300,50 @@
         }
       }
     },
+    "Photo %lld taken." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真 %lld を撮影しました。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拍摄第 %lld 张照片。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已拍攝第 %lld 張照片。"
+          }
+        }
+      }
+    },
+    "Photo limit reached" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真の上限に達しました"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已达到照片数量上限"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已達照片張數上限"
+          }
+        }
+      }
+    },
     "Pi session without a supported v2/v3 tree" : {
       "comment" : "Noun phrase inserted into “Chat can't read %@.”",
       "localizations" : {
@@ -60342,6 +60694,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "檢視貼上內容"
+          }
+        }
+      }
+    },
+    "Review Photos" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を確認"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檢視照片"
           }
         }
       }
@@ -67415,6 +67789,28 @@
         }
       }
     },
+    "Starting camera" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カメラを起動中"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在启动相机"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在啟動相機"
+          }
+        }
+      }
+    },
     "Starting the Template…" : {
       "localizations" : {
         "ja" : {
@@ -69499,6 +69895,50 @@
         }
       }
     },
+    "Take Photo" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を撮る"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍摄照片"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍攝照片"
+          }
+        }
+      }
+    },
+    "Take Photos" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を撮影"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照"
+          }
+        }
+      }
+    },
     "Tap a directory to use it. Touch and hold for more." : {
       "localizations" : {
         "ja" : {
@@ -69813,6 +70253,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "隊友已完成"
+          }
+        }
+      }
+    },
+    "Telephoto" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "望遠"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "长焦"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "望遠"
           }
         }
       }
@@ -85213,6 +85675,28 @@
         }
       }
     },
+    "Ultra Wide" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超広角"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超广角"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "超廣角"
+          }
+        }
+      }
+    },
     "Unavailable" : {
       "localizations" : {
         "ja" : {
@@ -89491,6 +89975,28 @@
       }
     },
     "While Heeler is open, show a banner when an Agent is blocked or reports an error." : {},
+    "Wide" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広角"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "广角"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "廣角"
+          }
+        }
+      }
+    },
     "Widen the terminal to see the lasting rule." : {
       "localizations" : {
         "ja" : {

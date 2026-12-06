@@ -13,6 +13,7 @@ struct AgentComposerActions {
     /// Nil hides the entry, as it does for every optional action here: a Host
     /// that does not offer it.
     let addImage: (() -> Void)?
+    var takePhotos: (() -> Void)? = nil
     /// Stages the clipboard's image as Add Image would. Nil hides the entry.
     var pasteImage: (() -> Void)? = nil
     let addFile: (() -> Void)?
@@ -488,6 +489,8 @@ struct AgentComposerView: View {
     private var editorRow: some View {
         HStack(spacing: 8) {
             if isCollapsed, offersAddMenu {
+                cameraShortcut
+                    .modifier(ComposerVoiceCover(isCovered: coversEditorRow || showsLiveVoiceRecorder))
                 addMenu
                     .modifier(ComposerVoiceCover(isCovered: coversEditorRow || showsLiveVoiceRecorder))
             }
@@ -704,6 +707,7 @@ struct AgentComposerView: View {
 
     private var leadingActions: some View {
         HStack(spacing: 8) {
+            cameraShortcut
             if offersAddMenu { addMenu }
             if supportsCommandMode { commandModeButton }
 
@@ -769,6 +773,28 @@ struct AgentComposerView: View {
     private var offersAddMenu: Bool {
         AgentActionMenuPolicy.offersItems(
             in: AgentActionMenuPolicy.composerAddSections, actions: actions)
+    }
+
+    @ViewBuilder
+    private var cameraShortcut: some View {
+        if AgentActionMenuPolicy.isVisible(.takePhotos, actions: actions) {
+            Button {
+                AgentActionMenuPolicy.perform(.takePhotos, actions: actions)
+            } label: {
+                Image(systemName: "camera")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(secondaryActionTint)
+                    .frame(width: 32, height: 32)
+                    .background(secondaryActionTint.opacity(0.14), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(.circle)
+            }
+            .buttonStyle(.plain)
+            .disabled(store.isCommandMode || !AgentActionMenuPolicy.isEnabled(.takePhotos, actions: actions))
+            .opacity(store.isCommandMode ? 0.38 : 1)
+            .accessibilityLabel("Take Photos")
+            .accessibilityIdentifier("composer.takePhotos")
+        }
     }
 
     private var addMenu: some View {

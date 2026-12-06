@@ -3189,13 +3189,15 @@ struct AgentChatSurfaceView: View {
         let offers = AgentDetailMenuOffers(
             capabilities: console.capabilities(for: agent.hostID), workspaceID: agent.agent.workspaceID,
             removesSavedChat: removesSavedChat)
+        let offersAttachments = offers.attachments && program != .amp
         return AgentComposerActions(
             canBegin: session.staging.canBegin,
             attachLinkCount: 0,
-            addImage: offers.attachments && program != .amp ? { sharedModals.isSelectingPhoto = true } : nil,
-            pasteImage: offers.attachments && program != .amp
-                ? { session.pasteClipboard() } : nil,
-            addFile: offers.attachments && program != .amp ? { sharedModals.isSelectingFile = true } : nil,
+            addImage: offersAttachments ? { sharedModals.isSelectingPhoto = true } : nil,
+            takePhotos: offersAttachments && AgentCameraSource.isAvailable
+                ? { sharedModals.isTakingPhotos = true } : nil,
+            pasteImage: offersAttachments ? { session.pasteClipboard() } : nil,
+            addFile: offersAttachments ? { sharedModals.isSelectingFile = true } : nil,
             showAttachLinks: {},
             openTerminal: nil,
             isOpeningTerminal: false,

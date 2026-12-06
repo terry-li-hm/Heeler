@@ -966,6 +966,8 @@ struct AgentTerminalView: View {
             canBegin: session.staging.canBegin,
             attachLinkCount: attach.attachLinks.count,
             addImage: offers.attachments ? { sharedModals.isSelectingPhoto = true } : nil,
+            takePhotos: offers.attachments && AgentCameraSource.isAvailable
+                ? { sharedModals.isTakingPhotos = true } : nil,
             pasteImage: offers.attachments
                 ? { session.pasteClipboard() } : nil,
             addFile: offers.attachments ? { sharedModals.isSelectingFile = true } : nil,

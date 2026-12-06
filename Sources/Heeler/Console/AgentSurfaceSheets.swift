@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct AgentSurfaceModalState {
     var isSelectingPhoto = false
+    var isTakingPhotos = false
     var isSelectingFile = false
     var selectedPhotos: [PhotosPickerItem] = []
     var isStartingAgent = false
@@ -21,6 +22,7 @@ struct AgentSurfaceModalState {
 
     var isPresenting: Bool {
         isSelectingPhoto
+            || isTakingPhotos
             || isSelectingFile
             || isStartingAgent
             || tabRename != nil
@@ -64,6 +66,11 @@ struct AgentSurfaceSheetsModifier: ViewModifier {
                 guard !items.isEmpty else { return }
                 modals.selectedPhotos = []
                 session.enqueuePickedMedia(items.map(PickedMedia.from))
+            }
+            .fullScreenCover(isPresented: $modals.isTakingPhotos) {
+                AgentCameraView { shots in
+                    session.composer.enqueueImages(shots.map { DataImageSelection(data: $0) })
+                }
             }
             .fileImporter(
                 isPresented: $modals.isSelectingFile,
