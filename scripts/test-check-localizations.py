@@ -206,6 +206,55 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(self.commands, [])
         self.assertEqual(text, before)
 
+    def share_catalog_path(self, write: bool = True) -> Path:
+        path = self.root / localizations.EXTENSION_CATALOGS["HeelerShareExtension"]
+        path.parent.mkdir(parents=True)
+        if write:
+            catalog = {"sourceLanguage": "en", "strings": {"Copy Link": {}}, "version": "1.1"}
+            path.write_text(localizations.dump(catalog, False), encoding="utf-8")
+        return path
+
+    def test_sync_uses_separate_stringsdata_for_the_standalone_extension(self):
+        self.catalog({"App key": {}})
+        app = self.build("Heeler", "A.swift", [])
+        share = self.build("HeelerShareExtension", "Share.swift", [{"key": "Copy Link", "comment": ""}])
+        path = self.share_catalog_path()
+        run_share = self.fake_xcstringstool({"Copy Link": {}, "Done": {}})
+        run_app = self.fake_xcstringstool({"App key": {}})
+
+        def run(command, **kwargs):
+            return (run_share if Path(command[3]) == path else run_app)(command, **kwargs)
+
+        status, out, text = self.sync(run)
+        self.assertEqual(status, 0, out)
+        self.assertIn(f"{localizations.EXTENSION_CATALOGS['HeelerShareExtension']}:", out)
+        self.assertEqual(self.commands, [
+            ["xcrun", "xcstringstool", "sync", str(self.root / localizations.LOCALIZABLE), "--stringsdata", str(app)],
+            ["xcrun", "xcstringstool", "sync", str(path), "--stringsdata", str(share)],
+        ])
+        self.assertEqual(json.loads(text)["strings"], {"App key": {}})
+        self.assertEqual(json.loads(path.read_text())["strings"], {"Copy Link": {}, "Done": {}})
+
+    def test_sync_fails_when_the_standalone_extension_has_no_stringsdata(self):
+        self.catalog({})
+        self.build("Heeler", "A.swift", [])
+        path = self.share_catalog_path()
+        before = path.read_text()
+        status, out, _ = self.sync(self.fake_xcstringstool({}))
+        self.assertEqual(status, 1)
+        self.assertIn(f"error: no .stringsdata for HeelerShareExtension under {self.derived}; build the app first", out)
+        self.assertEqual(path.read_text(), before)
+
+    def test_sync_fails_when_the_standalone_extension_has_no_catalog(self):
+        self.catalog({})
+        self.build("Heeler", "A.swift", [])
+        self.build("HeelerShareExtension", "Share.swift", [])
+        path = self.share_catalog_path(write=False)
+        status, out, _ = self.sync(self.fake_xcstringstool({}))
+        self.assertEqual(status, 1)
+        self.assertIn(f"error: {path.relative_to(self.root)} does not exist", out)
+        self.assertFalse(path.exists())
+
     @unittest.skipUnless(shutil.which("xcrun"), "xcstringstool ships with Xcode")
     def test_xcstringstool_adds_and_retires_keys(self):
         self.catalog({"Gone": {"localizations": {"ja": translated("削除")}}, "Kept": {}}, newline=True)

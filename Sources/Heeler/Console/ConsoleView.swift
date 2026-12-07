@@ -64,6 +64,7 @@ final class ConsoleViewState {
     var tabRename: TabRenameRequest? = nil
     var movePaneRequest: MovePaneRequest? = nil
     var handOffRequest: HandOffRequest? = nil
+    var shareLinkRequest: ShareLinkRequest? = nil
     var connectionDetailRequest: ConsoleConnectionDetailRequest? = nil
     var isShowingHostIssues = false
     var hostIssuesLastFailures: [Host.ID: TransportError] = [:]
@@ -511,8 +512,13 @@ struct ConsoleView: View {
                 .accessibilityHidden(true)
             }
             .onOpenURL { url in
-                guard let link = UsageWidgetLink.target(from: url) else { return }
-                openUsage(link)
+                if let link = UsageWidgetLink.target(from: url) {
+                    openUsage(link)
+                } else if let handoffID = ShareLink.handoffID(from: url),
+                    let sharedURL = ShareLinkHandoffStore().consume(id: handoffID)
+                {
+                    ui.shareLinkRequest = ShareLinkRequest(url: sharedURL)
+                }
             }
             .environment(\.consoleCommandRegistry, commandRegistry)
             .environment(\.whatsNewResume, whatsNewResume)

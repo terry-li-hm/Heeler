@@ -178,6 +178,7 @@ targets:
       - package: GhosttyTerminal
       - target: HeelerNotificationService
       - target: HeelerWidgets
+      - target: HeelerShareExtension
     postBuildScripts:
       - name: Pack Bundled Resources
         script: python3 "${SRCROOT}/scripts/pack-bundled-resources.py" "${SRCROOT}" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}"
@@ -261,6 +262,42 @@ targets:
         CURRENT_PROJECT_VERSION: "43"
         # Match the containing app's iPhone and iPad device family.
         TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: HeelerKit
+        product: HeelerExtensionCore
+
+  # Receives links from the iOS Share Sheet and stages them in the shared Keychain.
+  HeelerShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Sources/HeelerShareExtension
+    entitlements:
+      path: Sources/HeelerShareExtension/HeelerShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.dev.bybee.heeler.shared
+    info:
+      path: Sources/HeelerShareExtension/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDisplayName: Heeler
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationDictionaryVersion: 2
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.bybee.heeler.ShareExtension
+        MARKETING_VERSION: "0.1.18"
+        CURRENT_PROJECT_VERSION: "43"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
     dependencies:
       - package: HeelerKit
         product: HeelerExtensionCore

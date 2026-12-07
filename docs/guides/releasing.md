@@ -47,7 +47,7 @@ bundled plugin version. Historical `v*` tags retain their old meaning and stay
 unchanged. A tag reserves a build; it does not prove an upload or store release.
 
 The tag, not the committed project, names the version and build. The archive
-passes both to all three signed targets, and the IPA check verifies each bundle.
+passes both to all four signed targets, and the IPA check verifies each bundle.
 `project.yml` and the Xcode project keep the values of the last build cut before
 ADR 0039; they set local builds and stay a floor for the version and counter.
 Heeler uses a global increasing build counter even though iOS allows different
@@ -229,6 +229,7 @@ the environment has no additional reviewer. Keep credentials environment-scoped.
 | `PROFILE_APP_BASE64` | secret | App Store profile for `dev.bybee.heeler` |
 | `PROFILE_NOTIFICATION_SERVICE_BASE64` | secret | App Store profile for `dev.bybee.heeler.NotificationService` |
 | `PROFILE_WIDGETS_BASE64` | secret | App Store profile for `dev.bybee.heeler.Widgets` |
+| `PROFILE_SHARE_EXTENSION_BASE64` | secret | App Store profile for `dev.bybee.heeler.ShareExtension` |
 | `ASC_API_KEY_P8` | secret | App Store Connect Team API `.p8`, App Manager role |
 | `ASC_API_KEY_ID` | variable | API key ID |
 | `ASC_API_ISSUER_ID` | variable | Team issuer ID |

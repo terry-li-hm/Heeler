@@ -108,11 +108,11 @@ Distribution private key to already exist in the local Keychain: Xcode decides
 whether local or cloud-managed signing is available to the account. It does not
 pass `-allowProvisioningDeviceRegistration` or register the optional `ADHOC_UDID`.
 
-Ad Hoc profiles must cover all three bundle identifiers:
-`dev.bybee.heeler`, `dev.bybee.heeler.NotificationService`, and
-`dev.bybee.heeler.Widgets`, with the shared App Group and production push for the
-main app. Xcode manages these profiles automatically. New devices require updated
-profiles and a new export. An archive/export failure points to its retained Xcode
+Ad Hoc profiles must cover all four bundle identifiers: `dev.bybee.heeler`,
+`dev.bybee.heeler.NotificationService`, `dev.bybee.heeler.Widgets`, and
+`dev.bybee.heeler.ShareExtension`. All four use the shared App Group; only the
+main app needs production push. Xcode manages these profiles automatically.
+New devices require updated profiles and a new export. An archive/export failure points to its retained Xcode
 log; missing local distribution identities alone are not treated as a failure.
 See Apple's [registered-device distribution guide](https://developer.apple.com/documentation/xcode/distributing-your-app-to-registered-devices).
 
@@ -127,7 +127,7 @@ make adhoc ADHOC_UDID=<registered-device-udid>
 
 No phone needs to be connected. The tool regenerates the Xcode project, archives
 Release for generic iOS and exports with Xcode's `release-testing` method (the
-current name for `ad-hoc`). It checks the signed app and both extensions, their
+current name for `ad-hoc`). It checks the signed app and all three extensions, their
 bundle identifiers, matching versions, App Group and production push entitlement,
 and unexpired Ad Hoc profiles. The device lists must have a nonempty intersection;
 `ADHOC_UDID` must belong to that intersection when supplied. Without it, the output

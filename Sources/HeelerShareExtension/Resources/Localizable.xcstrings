@@ -1,0 +1,21 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Copy Link" : {
+
+    },
+    "Couldn’t open Heeler. Copy the link, then paste it into an Agent’s Composer." : {
+
+    },
+    "Done" : {
+
+    },
+    "Link copied. Open Heeler and paste it into an Agent’s Composer." : {
+
+    },
+    "No web link was found to share." : {
+
+    }
+  },
+  "version" : "1.0"
+}

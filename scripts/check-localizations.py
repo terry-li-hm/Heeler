@@ -33,11 +33,15 @@ RESOURCES = Path("Sources/Heeler/Resources")
 LOCALIZABLE = RESOURCES / "Localizable.xcstrings"
 INFO_PLIST = RESOURCES / "InfoPlist.xcstrings"
 # The targets whose resources include Localizable.xcstrings (project.yml).
-CATALOG_TARGETS = ("Heeler", "HeelerWidgets", "HeelerNotificationService", "HeelerExtensionCore", "HeelerCore", "HeelerChatCore", "HeelerTransport", "HeelerDomain")
+CATALOG_TARGETS = ("Heeler", "HeelerWidgets", "HeelerNotificationService", "HeelerShareExtension",
+                   "HeelerExtensionCore", "HeelerCore", "HeelerChatCore", "HeelerTransport", "HeelerDomain")
 EXTENSION_CATALOGS: dict[str, Path] = {
     "HeelerNotificationService": Path("Sources/HeelerNotificationService/Resources/Localizable.xcstrings"),
     "HeelerWidgets": Path("Sources/HeelerWidgets/Resources/Localizable.xcstrings"),
+    "HeelerShareExtension": Path("Sources/HeelerShareExtension/Resources/Localizable.xcstrings"),
 }
+# Share's fallback UI is exclusive to the extension, not a subset of the app's UI.
+STANDALONE_CATALOG_TARGETS = frozenset({"HeelerShareExtension"})
 
 # Info.plist purpose strings, which iOS shows in its permission prompts.
 PERMISSION_PROMPT = re.compile(r"NS\w+UsageDescription")
@@ -183,23 +187,29 @@ def check(root: Path = ROOT, list_language: str | None = None, out=sys.stdout) -
 def extension_catalog_errors(main_catalog: dict, root: Path) -> list[str]:
     errors = []
     main_strings = main_catalog.get("strings", {})
-    for rel_path in EXTENSION_CATALOGS.values():
+    for target, rel_path in EXTENSION_CATALOGS.items():
         path = root / rel_path
         target_dir = root / rel_path.parent.parent
+        standalone = target in STANDALONE_CATALOG_TARGETS
         if not path.exists() and not target_dir.exists():
             continue
         if not path.exists():
-            errors.append(f"{rel_path}: missing extension catalog; run --sync-extensions")
+            hint = "" if standalone else "; run --sync-extensions"
+            errors.append(f"{rel_path}: missing extension catalog{hint}")
             continue
         ext_catalog, _ = load(path)
         errors.extend(specifier_errors(ext_catalog, str(rel_path)))
         if ext_catalog.get("sourceLanguage") != main_catalog.get("sourceLanguage"):
             errors.append(f"{rel_path}: sourceLanguage differs from {LOCALIZABLE}")
-        if ext_catalog.get("version") != main_catalog.get("version"):
-            errors.append(f"{rel_path}: version differs from {LOCALIZABLE}")
         ext_strings = ext_catalog.get("strings", {})
         if not ext_strings:
             errors.append(f"{rel_path}: has no strings")
+        if standalone:
+            if ext_catalog.get("version") not in ("1.0", "1.1"):
+                errors.append(f"{rel_path}: unsupported catalog version")
+            continue
+        if ext_catalog.get("version") != main_catalog.get("version"):
+            errors.append(f"{rel_path}: version differs from {LOCALIZABLE}")
         for key, entry in sorted(ext_strings.items()):
             if key not in main_strings:
                 errors.append(f"{rel_path}: key {key!r} is missing from {LOCALIZABLE}")
@@ -244,6 +254,8 @@ def sync_extensions(root: Path = ROOT, derived_data: Path | None = None, out=sys
     main_catalog, newline = load(root / LOCALIZABLE)
     main_strings = main_catalog["strings"]
     for target, rel_path in EXTENSION_CATALOGS.items():
+        if target in STANDALONE_CATALOG_TARGETS:
+            continue
         path = root / rel_path
         target_dir = root / rel_path.parent.parent
         if not path.exists() and not target_dir.exists():
@@ -282,12 +294,34 @@ def sync(derived_data: Path, root: Path = ROOT, out=sys.stdout, run=subprocess.r
     comments and default values, and marks a translation `needs_review` when
     its English changes. The file then keeps the repository's formatting.
     """
-    files = stringsdata(derived_data)
+    app_targets = tuple(target for target in CATALOG_TARGETS if target not in STANDALONE_CATALOG_TARGETS)
+    files = stringsdata(derived_data, targets=app_targets)
     if not files:
-        print(f"error: no .stringsdata for {', '.join(CATALOG_TARGETS)} under {derived_data}; "
+        print(f"error: no .stringsdata for {', '.join(app_targets)} under {derived_data}; "
               "build the app first", file=out)
         return 1
-    path = root / LOCALIZABLE
+    if sync_catalog(root / LOCALIZABLE, files, out, run):
+        return 1
+    for target in sorted(STANDALONE_CATALOG_TARGETS):
+        rel_path = EXTENSION_CATALOGS[target]
+        path = root / rel_path
+        target_dir = root / rel_path.parent.parent
+        if not path.exists() and not target_dir.exists():
+            continue
+        if not path.is_file():
+            print(f"error: {rel_path} does not exist", file=out)
+            return 1
+        files = stringsdata(derived_data, targets=(target,))
+        if not files:
+            print(f"error: no .stringsdata for {target} under {derived_data}; build the app first", file=out)
+            return 1
+        print(f"{rel_path}:", file=out)
+        if sync_catalog(path, files, out, run):
+            return 1
+    return sync_extensions(root=root, derived_data=derived_data, out=out)
+
+
+def sync_catalog(path: Path, files: list[Path], out, run) -> int:
     before, newline = load(path)
     command = ["xcrun", "xcstringstool", "sync", str(path)]
     for file in files:
@@ -319,8 +353,6 @@ def sync(derived_data: Path, root: Path = ROOT, out=sys.stdout, run=subprocess.r
         print(f"{len(keys)} {label}", file=out)
         for key in sorted(keys):
             print(f"  {key!r}", file=out)
-    if sync_extensions(root=root, derived_data=derived_data, out=out):
-        return 1
     return 0
 
 

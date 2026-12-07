@@ -13,23 +13,29 @@ struct StartAgentView: View {
     @State private var storage: LazyStore
     @State private var showsServerDetails = false
     private let onStarted: (ConsoleAgent.ID) -> Void
+    private let onStartedAsTerminal: () -> Void
     private let console: ConsoleStore
     private let hosts: [Host]
     @Environment(\.dismiss) private var dismiss
 
     init(
         store: StartAgentStore, console: ConsoleStore,
-        onStarted: @escaping (ConsoleAgent.ID) -> Void = { _ in }
+        onStarted: @escaping (ConsoleAgent.ID) -> Void = { _ in },
+        onStartedAsTerminal: @escaping () -> Void = {}
     ) {
-        self.init(hosts: store.hosts, console: console, onStarted: onStarted) { store }
+        self.init(
+            hosts: store.hosts, console: console, onStarted: onStarted, onStartedAsTerminal: onStartedAsTerminal
+        ) { store }
     }
 
     private init(
         hosts: [Host], console: ConsoleStore, onStarted: @escaping (ConsoleAgent.ID) -> Void,
+        onStartedAsTerminal: @escaping () -> Void = {},
         makeStore: @escaping () -> StartAgentStore
     ) {
         self.hosts = hosts
         self.onStarted = onStarted
+        self.onStartedAsTerminal = onStartedAsTerminal
         self.console = console
         _storage = State(initialValue: LazyStore(make: makeStore))
     }
@@ -38,9 +44,10 @@ struct StartAgentView: View {
         hosts: [Host], console: ConsoleStore,
         origin: StartAgentStore.LaunchOrigin? = nil,
         gitHubLaunch: StartAgentStore.GitHubLaunch? = nil,
-        onStarted: @escaping (ConsoleAgent.ID) -> Void
+        onStarted: @escaping (ConsoleAgent.ID) -> Void,
+        onStartedAsTerminal: @escaping () -> Void = {}
     ) {
-        self.init(hosts: hosts, console: console, onStarted: onStarted) {
+        self.init(hosts: hosts, console: console, onStarted: onStarted, onStartedAsTerminal: onStartedAsTerminal) {
             StartAgentStore(
                 hosts: hosts,
                 workspaces: { console.workspaces(for: $0) },
@@ -415,6 +422,7 @@ struct StartAgentView: View {
                     onStarted(id)
                 } else if store.state == .startedAsTerminal {
                     dismiss()
+                    onStartedAsTerminal()
                 }
             }
             .onChange(of: hosts) { store.updateHosts(hosts) }

@@ -55,6 +55,7 @@ TARGET_SOURCE_DIRS: dict[str, tuple[str, ...]] = {
         "Sources/HeelerWidgets",
         "Sources/HeelerUsageCore",
     ),
+    "HeelerShareExtension": ("Sources/HeelerShareExtension",),
 }
 
 FLOATING_SPM_PIN_RE = re.compile(
